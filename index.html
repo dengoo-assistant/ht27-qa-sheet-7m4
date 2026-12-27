@@ -136,7 +136,7 @@ const ITEMS=[
  fix:"منع على السيرفر (middleware/role) لتعديل المستخدمين والأدوار، وإخفاء Users/Create User لغير الأدوار المخوّلة، وتدقيق أي تغيير دور في Activity Log.",
  shot:"doctor-users.png"},
 {id:"HT-02",t:"الداشبورد مفيهوش إسناد مندوب البروفة (رحلة Try-In)",sev:"high",type:"bug",
- what:"لما المعمل يعلّم Try In Out، حالة التوصيل بتبقى «Awaiting Try-In Courier Assignment» ومفيش أي زرار إسناد في الداشبورد (الفورم الوحيد المعروض «First Delivery: Sample Collection»). الـAPI بيرفض try_in وsecond ويرد: «Assign the try-in courier using First Delivery»، ولازم delivery_type=first.",
+ what:"لما المعمل يعلّم Try In Out، حالة التوصيل بتبقى «Awaiting Try-In Courier Assignment» ومفيش أي زرار إسناد في الداشبورد (الفورم الوحيد المعروض «First Delivery: Sample Collection»). الـAPI بيرفض try_in وsecond ويرد: «Assign the try-in courier using First Delivery»، ولازم delivery_type=first. (اتأكدت بعد كده إن قسم Second Delivery الخاص برحلة المنتج فيه فورم إسناد فعلًا، لكن زرار Assign فيه مابيسندش — شوف HT-33. يعني الإسناد من الواجهة مكسور في الرحلتين.)",
  repro:["طلب فيه خطوة Try in وحالته In Manufacturing.","من صفحة الحالة اضبط Try In Out.","حالة التوصيل تبقى «Awaiting Try-In Courier Assignment».","جرّب تلاقي مكان تسند فيه مندوب البروفة من الواجهة — مش موجود.","الإسناد من الـAPI بـdelivery_type=first بينجح."],
  impact:"رحلة البروفة بتتوقف تمامًا لحد ما حد يعملها من الـAPI. أي مستخدم داشبورد عادي مش هيقدر يكمّل الدورة.",
  fix:"زرار إسناد لرحلة البروفة في صفحة حالة الطلب (زي First Delivery)، مع نفس فاليديشن الباك.",
