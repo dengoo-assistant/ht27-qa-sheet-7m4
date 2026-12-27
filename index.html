@@ -80,7 +80,7 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 .lightbox.on{display:flex}
 .lightbox img{max-width:100%;max-height:92vh;border-radius:10px}
 .count{font-size:12px;color:var(--muted)}
-@media(max-width:560px){.hero h1{font-size:20px}.filters{top:53px}}
+@media(max-width:640px){.hero h1{font-size:20px}.filters{position:static;padding:8px 0;margin-bottom:8px}.chip{padding:5px 10px;font-size:12px}.card{padding:12px 13px}h3{font-size:15px}.hd{gap:6px}.hd .badge{font-size:10px}}
 </style>
 </head>
 <body>
@@ -272,7 +272,24 @@ const ITEMS=[
  what:"سجل النشاط بيسجل تغييرات الحالة والتوصيل والإسناد بتفاصيل From→To + رقم الطلب + المستخدم + الوقت، وفيه بحث برقم الطلب. وعمود «آخر عملية دخول/خروج» في قائمة الطلبات بيعرض آخر حركة ونوعها وتاريخها.",
  repro:["غيّر حالة أي طلب.","افتح Activity Log وابحث برقم الطلب.","راجع عمود آخر حركة في قائمة الطلبات."],
  impact:"التتبع شغال.",
- fix:"—",shot:""}
+ fix:"—",shot:""{id:"HT-26",t:"استيلاء على أي حساب: أي مستخدم يقدر يعيّن كلمة سر لحساب تاني",sev:"critical",type:"bug",
+ what:"حساب بدور Operation Team فتح /users/62/edit (حساب تاني) وكتب كلمة سر جديدة وضغط Update → «User updated successfully»، وبعدها سجّلت الدخول بالحساب التاني بالكلمة الجديدة ونجح الدخول. يعني أي مستخدم داخل الداشبورد يقدر ياخد حساب أي حد — بما فيهم Super Admin.",
+ repro:["سجّل دخول بأي حساب مش إداري (Operation Team / طبيب / مدير عيادة).","افتح /users/{id}/edit لأي مستخدم.","اكتب كلمة سر جديدة في Password + Confirm Password.","اضغط Update → «User updated successfully».","اخرج وسجّل دخول بحساب المستخدم ده بالكلمة الجديدة → الدخول ينجح."],
+ impact:"أخطر مسار في النظام: مش بس تعديل بيانات — ده استيلاء كامل على أي حساب في دقيقة، من أي حساب تاني. ده اللي يخلي بند HT-01 عملي مش نظري.",
+ fix:"حصر تعديل المستخدمين وكلمات السر في دور إداري مخوّل على السيرفر، وإلزام تغيير كلمة السر الحالية أو تأكيد هوية قبل تعيين كلمة سر لمستخدم تاني، وتسجيل كل تغيير.",
+ shot:""},
+{id:"HT-27",t:"تغيير دور المستخدم مش بيسري — الصلاحيات القديمة بتفضل شغالة",sev:"high",type:"bug",
+ what:"غيّرت دور حساب من Operation Team لـSuper Admin: الجدول بقى SUPER ADMIN، لكن نفس الحساب (بعد تسجيل خروج ودخول جديد) لسه بياخد صلاحيات Operation Team: السايدبار Dashboard + Notifications بس، و/orders و/clinics بيرجعوا 403 زي الأول.",
+ repro:["غيّر role_id لحساب من /users/{id}/edit.","تأكد من الجدول إن الدور اتغيّر.","اخرج من الحساب وسجّل دخول تاني.","راجع السايدبار والمسارات — الصلاحيات لسه القديمة."],
+ impact:"في الاتجاهين: مش بيدّي صلاحيات جديدة، والأخطر إن **سحب الصلاحيات مش بيسري** — حساب مخترق دوره Super Admin مش بيتعطّل بتغيير دوره. الحل الوحيد حاليًا حذف/تعطيل الحساب (ولو ده كمان بيأثر على الجلسة الحالية فهو غير مضمون).",
+ fix:"الصلاحيات تتقرأ من مصدر واحد لكل طلب (أو تتحدث فورًا مع إبطال الجلسات عند تغيير الدور).",
+ shot:""},
+{id:"HT-28",t:"/roles و/doctors مفتوحين لكل الأدوار — ومصفوفة الصلاحيات الفعلية",sev:"medium",type:"bug",
+ what:"فحصت المسارات بالـAPI لكل دور. النتيجة: /users و/users/create و/users/{id}/edit و/roles و/doctors بيرجعوا 200 لأي دور مسجّل (طبيب، مدير عيادة، Operation Team). /orders متقفل صح على غير الأدوار المخوّلة (403 لمدير العيادة وOperation Team) و/orders/{id}/status و/edit مقفولين على الطبيب. /clinics و/account-statements و/activity-log و/settings مقفولين للكل ما عدا الإدارة.",
+ repro:["سجّل دخول بأي دور.","نفّذ GET على: /users, /users/create, /users/63/edit, /roles, /doctors, /orders, /clinics, /account-statements, /activity-log, /settings.","قارن الأكواد: 200 مقابل 403."],
+ impact:"صفحة الأدوار والصلاحيات مكشوفة لأي مستخدم (تسريب نموذج الصلاحيات)، وصفحة الأطباء مكشوفة لأدوار مش محتاجاها. الحماية بالظاهر مش بالسيرفر في مجموعة Users/Roles.",
+ fix:"تطبيق middleware صلاحيات على كل مسارات الإدارة (Users/Roles/Doctors) مش على بعضها بس.",
+ shot:""}
 ];
 const SEV={critical:"Critical",high:"عالي",medium:"متوسط",low:"منخفض",ok:"شغال"};
 const TYP={bug:"باج",guide:"الدليل غلط",decision:"محتاج قرار",mobile:"محتاج موبايل",ok:"شغال"};
