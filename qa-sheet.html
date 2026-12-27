@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Hi-Tech · شيت بجات الاختبار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f172a; --panel:#16223a; --panel2:#1c2b46; --line:#26375a;
+  --ink:#eaf0fb; --muted:#9db0d0; --accent:#22d3ee; --accent2:#a855f7;
+  --crit:#ef4444; --high:#f97316; --med:#eab308; --low:#38bdf8; --ok:#22c55e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:linear-gradient(160deg,#0b1224,#0f172a 40%,#101a30);color:var(--ink);font-family:Cairo,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.7;font-size:15px}
+a{color:var(--accent)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 14px 80px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(11,18,36,.86);border-bottom:1px solid var(--line)}
+.hd{max-width:1000px;margin:0 auto;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;letter-spacing:.2px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel)}
+.hero{padding:26px 0 10px}
+.hero h1{margin:0 0 6px;font-size:24px}
+.hero p{margin:0;color:var(--muted);font-size:14px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0 6px}
+.meta div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.meta b{display:block;color:var(--muted);font-weight:600;font-size:11px;margin-bottom:2px}
+.filters{position:sticky;top:57px;z-index:15;background:rgba(11,18,36,.92);backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.chip .n{font-size:11px;background:#0b1224;border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--muted)}
+.chip.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.chip.on .n{color:var(--ink)}
+.chip.crit.on{border-color:var(--crit);box-shadow:0 0 0 1px var(--crit) inset}
+.chip.high.on{border-color:var(--high);box-shadow:0 0 0 1px var(--high) inset}
+.chip.med.on{border-color:var(--med);box-shadow:0 0 0 1px var(--med) inset}
+.chip.low.on{border-color:var(--low);box-shadow:0 0 0 1px var(--low) inset}
+input[type=search]{flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px}
+.btn{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+section.group{margin:22px 0 8px}
+section.group h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+section.group h2 .dot{width:10px;height:10px;border-radius:50%}
+.card{background:linear-gradient(180deg,var(--panel),#131e33);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.card.crit{border-right:4px solid var(--crit)}
+.card.high{border-right:4px solid var(--high)}
+.card.med{border-right:4px solid var(--med)}
+.card.low{border-right:4px solid var(--low)}
+.card.ok{border-right:4px solid var(--ok)}
+.card.decision{border-right:4px solid var(--accent2)}
+.chead{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.card h3{margin:0;font-size:16px;flex:1;min-width:200px}
+.tag{font-size:11px;padding:3px 9px;border-radius:999px;font-weight:700;white-space:nowrap}
+.tag.critical{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+.tag.high{background:rgba(249,115,22,.16);color:#fdba74;border:1px solid rgba(249,115,22,.4)}
+.tag.medium{background:rgba(234,179,8,.16);color:#fde68a;border:1px solid rgba(234,179,8,.4)}
+.tag.low{background:rgba(56,189,248,.16);color:#bae6fd;border:1px solid rgba(56,189,248,.4)}
+.tag.ok{background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+.tag.decision{background:rgba(168,85,247,.16);color:#d8b4fe;border:1px solid rgba(168,85,247,.4)}
+.tag.mobile{background:rgba(148,163,184,.16);color:#cbd5e1;border:1px solid rgba(148,163,184,.4)}
+.tag.guide{background:rgba(244,114,182,.16);color:#f9a8d4;border:1px solid rgba(244,114,182,.4)}
+.kv{margin:10px 0 0}
+.kv b{display:block;font-size:12px;color:var(--muted);margin-bottom:3px;font-weight:700}
+.kv p{margin:0;font-size:14px}
+ol.steps{margin:6px 0 0;padding-inline-start:20px;font-size:14px}
+ol.steps li{margin-bottom:3px}
+.shot{margin-top:10px}
+.shot img{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block;cursor:zoom-in}
+details.note{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+details.note summary{cursor:pointer;font-size:13px;color:var(--muted)}
+details.note textarea{width:100%;min-height:64px;margin-top:8px;background:#0b1224;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:9px;font:inherit;font-size:14px;resize:vertical}
+.saved{font-size:11px;color:var(--ok);margin-inline-start:8px}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:92vh;border-radius:10px}
+.count{font-size:12px;color:var(--muted)}
+@media(max-width:640px){.hero h1{font-size:20px}.filters{position:static;padding:8px 0;margin-bottom:8px}.chip{padding:5px 10px;font-size:12px}.card{padding:12px 13px}h3{font-size:15px}.hd{gap:6px}.hd .badge{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <span class="logo">HI–TECH</span>
+    <span class="badge">STAGING</span>
+    <span class="badge">شيت بجات · ويب + داشبورد + API</span>
+    <span class="count" id="totalBadge"></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>شيت بجات Hi-Tech — جولة اختبار staging</h1>
+    <p>كل بند اتجرب فعليًا على البيئة. اللي محتاج موبايل متسجل كده ومش محسوب باج.</p>
+  </div>
+
+  <div class="meta">
+    <div><b>البيئة</b>hitech-staging.dev2.tqnia.me</div>
+    <div><b>تطبيق العيادة</b>1.0.0+32</div>
+    <div><b>تطبيق التوصيل</b>1.0.0+9</div>
+    <div><b>التاريخ</b>٢٧ ديسمبر ٢٠٢٦</div>
+    <div><b>عيادات الاختبار</b>QA HT27 Clinic A (3008) · B (3009)</div>
+    <div><b>طلبات التيست</b>#252 – #261</div>
+  </div>
+
+  <div class="filters">
+    <div class="row" id="sevRow"></div>
+    <div class="row" style="margin-top:8px" id="typeRow"></div>
+    <div class="row" style="margin-top:8px">
+      <input type="search" id="q" placeholder="ابحث في البنود…">
+      <button class="btn" id="exportBtn">تصدير JSON</button>
+      <button class="btn" id="importBtn">استيراد</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </div>
+
+  <div id="list"></div>
+
+  <footer>
+    شيت داخلي لمشروع Hi-Tech على بيئة staging — مش منشور للعامة. الملاحظات بتتحفظ في المتصفح ده بس.
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+const ITEMS=[
+{id:"HT-01",t:"تصعيد صلاحيات: أي حساب يعدّل أي مستخدم ويغيّر دوره لـSuper Admin",sev:"critical",type:"bug",
+ what:"حساب بدور Operation Team فتح /users/63/edit وغيّر دور مستخدم تاني من Operation Team إلى Super Admin، والنتيجة «User updated successfully» والدور اتغيّر فعلًا. نفس الوصول اتكرر بحساب الطبيب وحساب مدير العيادة: الاتنين بيفتحوا /users وقائمة المستخدمين كاملة وصفحة التعديل، والطبيب قدر يعمل Update بنجاح.",
+ repro:["اعمل أو استخدم حساب مش إداري (طبيب / Operation Team / مدير عيادة).","افتح /users — القائمة بتفتح كاملة بالإيميلات والتليفونات.","افتح /users/{id}/edit لأي مستخدم.","غيّر قائمة Role إلى Super Admin واضغط Update.","النتيجة: «User updated successfully» والدور بيتغيّر فعلًا."],
+ impact:"أي حساب يتسرق (طبيب/مندوب/مدير عيادة) = سيطرة كاملة على النظام في دقيقة. الباك بيحمي /clinics (403 للطبيب) لكن Users مفتوحة، فالحماية بالظاهر مش بالسيرفر.",
+ fix:"منع على السيرفر (middleware/role) لتعديل المستخدمين والأدوار، وإخفاء Users/Create User لغير الأدوار المخوّلة، وتدقيق أي تغيير دور في Activity Log.",
+ shot:"doctor-users.png"},
+{id:"HT-02",t:"الداشبورد مفيهوش إسناد مندوب البروفة (رحلة Try-In)",sev:"high",type:"bug",
+ what:"لما المعمل يعلّم Try In Out، حالة التوصيل بتبقى «Awaiting Try-In Courier Assignment» ومفيش أي زرار إسناد في الداشبورد (الفورم الوحيد المعروض «First Delivery: Sample Collection»). الـAPI بيرفض try_in وsecond ويرد: «Assign the try-in courier using First Delivery»، ولازم delivery_type=first.",
+ repro:["طلب فيه خطوة Try in وحالته In Manufacturing.","من صفحة الحالة اضبط Try In Out.","حالة التوصيل تبقى «Awaiting Try-In Courier Assignment».","جرّب تلاقي مكان تسند فيه مندوب البروفة من الواجهة — مش موجود.","الإسناد من الـAPI بـdelivery_type=first بينجح."],
+ impact:"رحلة البروفة بتتوقف تمامًا لحد ما حد يعملها من الـAPI. أي مستخدم داشبورد عادي مش هيقدر يكمّل الدورة.",
+ fix:"زرار إسناد لرحلة البروفة في صفحة حالة الطلب (زي First Delivery)، مع نفس فاليديشن الباك.",
+ shot:""},
+{id:"HT-03",t:"خصوصية السعر: الطبيب بيشوف الأسعار في الداشبورد",sev:"high",type:"bug",
+ what:"بحساب الطبيب، صفحة تفاصيل الطلب فيها قسم Financial Summary (SUBTOTAL / NET TOTAL) وجدول البنود بأعمدة UNIT PRICE وTOTAL وSubtotal. قائمة الطلبات نفسها مفيهاش أسعار.",
+ repro:["سجّل دخول بحساب طبيب (qa.ht27.doctor@example.com).","افتح أي طلب من /orders.","راجع قسم Financial Summary وجدول البنود."],
+ impact:"مخالف صريح لبند الدليل «الطبيب لا يرى الأسعار». (أسعار طلبات التيست 0.00 فمفيش أرقام حقيقية اتكشفت.)",
+ fix:"إخفاء الأسعار من الـpayload والواجهة لدور الطبيب، والاعتماد على مسار محمي للمدير فقط.",
+ shot:""},
+{id:"HT-04",t:"تسريب stack trace في ردود الـAPI 403",sev:"high",type:"bug",
+ what:"POST /inout/{id} على طلب مقفول بـConfirm بيرجع 403 وجسم JSON فيه message وexception وfile وline وtrace كامل، بمسارات السيرفر /home/hitechstagingdev/public_html/... وأسماء كنترولرات وأرقام سطور.",
+ repro:["افتح طلب مقفول بحركة Confirm.","ابعت POST /inout/{id} (نوع out, TransType=Final) بهيدر Accept: application/json.","الرد 403 والجسم فيه file/line/trace كامل."],
+ impact:"كشف بنية الكود ومسارات السيرفر. متوسط على staging، عالي لو اتنقل production. الصفحات العادية بترجع صفحة 403 نضيفة — المشكلة في مسار الـJSON.",
+ fix:"APP_DEBUG=false في production + رد موحّد {message, errors} من غير file/line/trace.",
+ shot:"trace-403.png"},
+{id:"HT-05",t:"قفل الطلب غير متسق: Final لوحده بيقفل تعديل الحالة وبيسمح بحركات جديدة",sev:"medium",type:"bug",
+ what:"على طلب عليه OUT Final بس (من غير Confirm): تغيير الحالة العامة بيرجع 409 «This order cannot be edited after Final or Confirm is saved»، لكن إضافة حركة In/Out جديدة بتنجح 200. بعد Confirm الاتنين بيترفضوا (403 للحركة و409 للحالة).",
+ repro:["طلب موصّل (delivery = Delivered to Clinic).","أضف حركة OUT Final.","جرّب تغيير الحالة العامة → 409.","جرّب إضافة حركة In/Out جديدة → 200."],
+ impact:"حالة الطلب ممكن تتجمّد قبل نهاية الدورة، وفي نفس الوقت الحركات بتتضاف — يعني القفل مش قفل. والدليل بيقول Final مستقل والقفل عند Confirm.",
+ fix:"توحيد قاعدة القفل: إما القفل عند Confirm فقط (زي الدليل) أو عند Final مع منع كل الكتابات، مع رسالة واحدة موحّدة.",
+ shot:""},
+{id:"HT-06",t:"مفيش منع تكرار على قرار موافقة مدير العيادة",sev:"medium",type:"bug",
+ what:"نفس القرار (accepted) اتبعت مرتين بنفس order_revision ورجع 200 نجاح في المرة التانية كمان. رقم النسخة بيفضل 0 بعد القرار (بيتزوّد بتعديل الطلب نفسه بس).",
+ repro:["افتح مودال موافقة مدير العيادة على طلب.","ابعت accepted بـorder_revision=0 → 200.","كرر نفس الطلب بنفس الرقم → 200 تاني."],
+ impact:"احتمال قرارات/إشعارات مكررة لنفس النسخة. حماية التعارض شغالة (رقم نسخة مختلف → 409) لكن مفيش idempotency.",
+ fix:"رفض أي قرار على نفس النسخة لو القرار الحالي بنفس القيمة، وتسجيل كل قرار في الـlog.",
+ shot:""},
+{id:"HT-07",t:"بانر «بانتظار موافقة مدير العيادة» بيظهر على طلب متقدّم",sev:"medium",type:"bug",
+ what:"البانر ظاهر على طلبات في التصنيع وTry In Clinic Progress. السبب إن clinic_manager_approval_status بيفضل pending لأن الطلب اتعمل من الداشبورد ومحدش وافق، والتطبيق بيعرضه من غير ما يتحقق من المرحلة.",
+ repro:["طلب معمول من الداشبورد (بدون موافقة مدير).","قدّم الطلب لمرحلة التصنيع أو البروفة.","افتحه في تطبيق العيادة — البانر لسه ظاهر."],
+ impact:"لبس على المستخدم: بيبان إن الطلب مستني موافقة وهو متقدّم أصلًا. الموافقة نفسها مش بتغيّر الحالة العامة.",
+ fix:"إظهار البانر بس في المراحل اللي الموافقة ليها معنى فيها، أو إخفاؤه بعد قبول/تجاوز المرحلة.",
+ shot:""},
+{id:"HT-08",t:"نص إشعار طلب استلام البروفة مش مطابق للحدث",sev:"medium",type:"bug",
+ what:"الإشعار اللي وصل للطبيب نصه «افتح الطلب لمراجعة التعديلات #256» وهو حدث طلب استلام بروفة مش تعديل.",
+ repro:["طلب في Try In Clinic Progress.","الطبيب يبعت طلب استلام عينة البروفة من التطبيق.","راجع نص الإشعار الواصل."],
+ impact:"نص مضلل بيوجّه المستخدم لحدث مش موجود.",
+ fix:"ربط نص الإشعار بنوع الحدث (try-in pickup request) بدل النص العام.",
+ shot:""},
+{id:"HT-09",t:"حالات البروفة مش مترجمة في الداشبورد",sev:"medium",type:"bug",
+ what:"في اختيار «الحالة العامة» جوه واجهة عربية بالكامل: try_in_out وtry_in_inprogress وtry_in_back بتظهر بالإنجليزي. باقي الحالات مترجمة صح. (تطبيق العيادة بيترجمها صح — تصحيح من دِنجو.)",
+ repro:["بدّل اللغة للعربي من الهيدر.","افتح صفحة حالة أي طلب.","راجع خيارات الحالة العامة."],
+ impact:"واجهة غير متسقة، وصعوبة على المستخدم العربي في مرحلة البروفة.",
+ fix:"إضافة مفاتيح الترجمة الثلاثة لملفات لغة الداشبورد.",
+ shot:""},
+{id:"HT-10",t:"«إسناد الطلبات لموظف العمليات» مش موجود في الداشبورد",sev:"medium",type:"bug",
+ what:"مفيش أي مكان في الداشبورد تسند فيه طلب لموظف عمليات، ولا قائمة طلبات للموظف. الموجود بس إسناد توصيل (مندوب). أنشأت مستخدمين بدور Operation Team للتأكد.",
+ repro:["اعمل مستخدم بدور Operation Team.","افتح أي طلب ودوّر على أي إسناد لموظف عمليات — مش موجود.","سجّل دخول بالموظف: قائمة الطلبات «No results found»."],
+ impact:"البند مش منفذ أصلًا (المطوّر حاطه خارج النطاق). أي دورة عمل معتمدة على الإسناد مش هتشتغل.",
+ fix:"تحديد المطلوب: إما تنفيذ الإسناد، أو شيله من نطاق التسليم رسميًا.",
+ shot:""},
+{id:"HT-11",t:"ليبل إنجليزي غلط: delivered_to_lab بيرجع «Ready for Pickup»",sev:"low",type:"bug",
+ what:"تحديث حالة التوصيل لـdelivered_to_lab بيرجع delivery_status_label = «Ready for Pickup» بدل Delivered to Lab. العربي في التطبيق سليم («تم التسليم للمعمل») فالمشكلة في قيمة/ترجمة الـAPI.",
+ repro:["طلب عليه مندوب مسند.","حدّث حالة التوصيل لـdelivered_to_lab.","راجع delivery_status_label في الرد."],
+ impact:"عرض إنجليزي مضلل في الـAPI/الداشبورد. منخفض لأن التطبيق بيعرض العربي الصح.",
+ fix:"تصحيح mapping الليبل لـdelivered_to_lab.",
+ shot:""},
+{id:"HT-12",t:"تغيير حالة البروفة مش بيتسجل في Order Timeline",sev:"low",type:"bug",
+ what:"Timeline الطلب بيسجل Sample Received وIn Manufacturing، لكن Try In Out / Try In Clinic Progress مش بتظهر كسطور. (Activity Log بيسجلها.)",
+ repro:["قدّم طلب لمرحلة البروفة.","افتح صفحة حالة الطلب وراجع Order Timeline."],
+ impact:"متابعة مرحلة البروفة من صفحة الطلب ناقصة، لازم ترجع لسجل النشاط.",
+ fix:"إضافة أحداث البروفة للـTimeline.",
+ shot:""},
+{id:"HT-13",t:"إسناد مندوب على طلب Pending Review بيرجع 400 برسالة إنجليزي",sev:"low",type:"bug",
+ what:"محاولة إسناد مندوب على طلب لسه Pending Review بترجع 400 «Cannot assign delivery person before order is accepted» — السلوك منطقي لكن الرسالة إنجليزي في واجهة عربية.",
+ repro:["طلب جديد في Pending Review.","جرّب إسناد مندوب من صفحة الحالة."],
+ impact:"رسالة غير مترجمة ومش موضحة الخطوة المطلوبة.",
+ fix:"ترجمة الرسالة وتوضيح إن الطلب لازم يكون مقبول الأول.",
+ shot:""},
+{id:"HT-14",t:"«طلب بلا حركة» غير ممكن — كل طلب بياخد سطر IN New Order أوتوماتيك",sev:"low",type:"guide",
+ what:"أي طلب جديد بيتعمل له سطر «دخول — New Order» في سجل In/Out أوتوماتيك. فحالة «طلب بلا حركة» اللي في الدليل مش موجودة؛ أقل حاجة حركة واحدة.",
+ repro:["أنشئ طلب جديد.","افتح سجل In/Out — فيه سطر دخول New Order فورًا."],
+ impact:"بند اختبار في الدليل مبني على حالة مش موجودة.",
+ fix:"تعديل وصف البند في الدليل: «طلب بحركة إنشاء فقط».",
+ shot:""},
+{id:"HT-15",t:"الدليل بيوصف Try In Out كحالة عامة للطبيب — الباك مش بيعمل كده",sev:"medium",type:"guide",
+ what:"الدليل بيقول إن Try In Out تظهر عند الطبيب، وإنها بتيجي بعد استلام العينة. الواقع: بعد استلام العينة الحالة العامة In Manufacturing، وTry In Out حركة معمل بتفتح رحلة بروفة، والطبيب بيشوف مرحلة البروفة لما توصل العيادة (Try In Clinic Progress).",
+ repro:["طلب في التصنيع → مندوب يستلم العينة → الحالة العامة In Manufacturing.","المعمل يعلّم Try In Out → الحالة العامة تفضل In Manufacturing وتتفتح رحلة بروفة.","الطبيب يشوف مرحلة البروفة لما التسليم للعيادة يتم."],
+ impact:"أي توقعات مبنية على الدليل هتطلع غلط، وممكن حد يفتكر إن فيه باج وهو سلوك مقصود.",
+ fix:"تحديث وصف البند في الدليل يوصف الرحلة الفعلية (رحلة بروفة بحالات توصيل).",
+ shot:""},
+{id:"HT-16",t:"قرار: القفل عند Final ولا عند Confirm؟",sev:"medium",type:"decision",
+ what:"السلوك الحالي: Final لوحده بيمنع تعديل الحالة العامة لكن بيسمح بحركات In/Out جديدة؛ Confirm بيمنع الاتنين. الدليل بيقول Final مستقل والقفل عند Confirm.",
+ repro:["راجع البند HT-05 للتفاصيل والخطوات."],
+ impact:"لازم قرار من صاحب المنتج قبل أي إصلاح، وإلا الإصلاح هيكسر سلوك متوقع.",
+ fix:"قرار مكتوب: نقطة القفل الرسمية + هل Final يتحول لحركة مسموحة بعد القفل.",
+ shot:""},
+{id:"HT-17",t:"قرار: هل المدير والطبيب المفروض يشتغلوا من الداشبورد؟",sev:"medium",type:"decision",
+ what:"حاليًا مدير العيادة في الداشبورد مالوش غير Dashboard+Notifications (ومع ذلك بيوصل لـ/Users بالرابط)، والطبيب عنده وصول للطلبات و/Users. كشف الحساب ممنوع على الطبيب (403) ومالوش في القائمة.",
+ repro:["سجّل دخول بحساب مدير عيادة أو طبيب على الداشبورد.","راجع القائمة والصفحات اللي بتفتح بالرابط."],
+ impact:"بدون قرار واضح، صلاحيات الداشبورد هتفضل متضاربة مع التطبيق.",
+ fix:"تحديد دور كل واجهة (التطبيق vs الداشبورد) وبناء الصلاحيات على ده.",
+ shot:""},
+{id:"HT-18",t:"قرار: هل «Ready for Pickup» ليبل مقصود لـdelivered_to_lab؟",sev:"low",type:"decision",
+ what:"الليبل الحالي لـdelivered_to_lab هو «Ready for Pickup». لو ده مقصود (المعمل بيستلم والطلب جاهز للاستلام) يبقى مش باج، لكن الاسم مش واضح.",
+ repro:["راجع البند HT-11."],
+ impact:"يحدد إن كان البند إصلاح ليبل ولا توثيق سلوك.",
+ fix:"تأكيد من صاحب المنتج.",
+ shot:""},
+{id:"HT-19",t:"بانتظار موبايل: بنود التطبيقين",sev:"low",type:"mobile",
+ what:"بنود الدليل اللي مش بتتجرّب على الويب ومحتاجة أجهزة: رحلة البروفة من جهة المندوب والطبيب · تذكيرات موافقة المدير · العدادات والفلاتر · زر + ونطاق current/finished · ترتيب الفلاتر · إخفاء «تم الإرجاع للطبيب» · اسم «حالة إعادة» · إسناد العمليات · كشف الحساب في التطبيق.",
+ repro:["كل بند متسجل في الدليل بخطواته وحسابه ورقم الطلب الجاهز."],
+ impact:"مش محسوبة باجات ويب. بتتحسب بعد تيست الموبايل.",
+ fix:"—",
+ shot:""},
+{id:"HT-20",t:"شغال: Confirm بيفل الطلب فعلًا",sev:"ok",type:"ok",
+ what:"بعد حركة Confirm: أي محاولة إضافة In/Out بترجع 403 «لا يمكن إضافة سجل دخول أو خروج بعد حفظ Confirm»، وأي تغيير للحالة العامة بيرجع 409 «This order cannot be edited after Final or Confirm is saved».",
+ repro:["طلب موصّل.","أضف OUT Final ثم OUT Confirm.","جرّب حركة In/Out جديدة → 403، وتغيير حالة → 409."],
+ impact:"القفل الأساسي شغال.",
+ fix:"—",shot:""},
+{id:"HT-21",t:"شغال: تعارض رقم النسخة (409)",sev:"ok",type:"ok",
+ what:"إرسال قرار موافقة برقم نسخة مختلف بيرجع 409 «Refresh the order details and approve the latest revision».",
+ repro:["طلب عليه موافقة معلقة بـorder_revision=0.","ابعت قرار بـorder_revision=1 → 409."],
+ impact:"حماية التعارض موجودة (ناقصها منع التكرار فقط).",
+ fix:"—",shot:""},
+{id:"HT-22",t:"شغال: طلب استلام البروفة مرتين بسرعة = طلب واحد",sev:"ok",type:"ok",
+ what:"الطبيب ضغط مرتين بسرعة: سجل النشاط فيه حدث واحد، وإشعار واحد، ورحلة بروفة واحدة. مفيش تكرار.",
+ repro:["طلب في Try In Clinic Progress.","الطبيب يضغط طلب استلام مرتين بسرعة.","راجع Activity Log والإشعارات."],
+ impact:"مفيش تكرار في الطلبات ولا الإشعارات.",
+ fix:"—",shot:""},
+{id:"HT-23",t:"شغال: كشف حساب المدير ممنوع على الطبيب",sev:"ok",type:"ok",
+ what:"بحساب الطبيب: مفيش «Account Statements» في القائمة، والرابط المباشر /account-statements بيرجع 403 ACCESS DENIED.",
+ repro:["سجّل دخول بحساب طبيب.","افتح /account-statements → 403."],
+ impact:"الفصل شغال على الويب.",
+ fix:"—",shot:""},
+{id:"HT-24",t:"شغال: سلسلة التوصيل والحالات الناتجة",sev:"ok",type:"ok",
+ what:"on_way_to_clinic → On Way to Pickup · sample_received → In Manufacturing · on_way_to_lab → In Manufacturing · delivered_to_lab → In Manufacturing · delivered_to_clinic → Delivered. ورحلة البروفة: إسناد → «Try-in collected from the doctor» → في الطريق للعيادة → تم التسليم للعيادة → Try In Clinic Progress (وهنا زر طلب الاستلام بيظهر للطبيب).",
+ repro:["طلب في التصنيع.","اسند مندوب وامشي على حالات التوصيل بالترتيب.","راجع الحالة العامة بعد كل خطوة."],
+ impact:"المسار الأساسي سليم.",
+ fix:"—",shot:""},
+{id:"HT-25",t:"شغال: Activity Log و«آخر حركة In/Out»",sev:"ok",type:"ok",
+ what:"سجل النشاط بيسجل تغييرات الحالة والتوصيل والإسناد بتفاصيل From→To + رقم الطلب + المستخدم + الوقت، وفيه بحث برقم الطلب. وعمود «آخر عملية دخول/خروج» في قائمة الطلبات بيعرض آخر حركة ونوعها وتاريخها.",
+ repro:["غيّر حالة أي طلب.","افتح Activity Log وابحث برقم الطلب.","راجع عمود آخر حركة في قائمة الطلبات."],
+ impact:"التتبع شغال.",
+ fix:"—",shot:""},{id:"HT-26",t:"استيلاء على أي حساب: أي مستخدم يقدر يعيّن كلمة سر لحساب تاني",sev:"critical",type:"bug",
+ what:"حساب بدور Operation Team فتح /users/62/edit (حساب تاني) وكتب كلمة سر جديدة وضغط Update → «User updated successfully»، وبعدها سجّلت الدخول بالحساب التاني بالكلمة الجديدة ونجح الدخول. يعني أي مستخدم داخل الداشبورد يقدر ياخد حساب أي حد — بما فيهم Super Admin.",
+ repro:["سجّل دخول بأي حساب مش إداري (Operation Team / طبيب / مدير عيادة).","افتح /users/{id}/edit لأي مستخدم.","اكتب كلمة سر جديدة في Password + Confirm Password.","اضغط Update → «User updated successfully».","اخرج وسجّل دخول بحساب المستخدم ده بالكلمة الجديدة → الدخول ينجح."],
+ impact:"أخطر مسار في النظام: مش بس تعديل بيانات — ده استيلاء كامل على أي حساب في دقيقة، من أي حساب تاني. ده اللي يخلي بند HT-01 عملي مش نظري.",
+ fix:"حصر تعديل المستخدمين وكلمات السر في دور إداري مخوّل على السيرفر، وإلزام تغيير كلمة السر الحالية أو تأكيد هوية قبل تعيين كلمة سر لمستخدم تاني، وتسجيل كل تغيير.",
+ shot:""},
+{id:"HT-27",t:"تغيير دور المستخدم مش بيسري — الصلاحيات القديمة بتفضل شغالة",sev:"high",type:"bug",
+ what:"غيّرت دور حساب من Operation Team لـSuper Admin: الجدول بقى SUPER ADMIN، لكن نفس الحساب (بعد تسجيل خروج ودخول جديد) لسه بياخد صلاحيات Operation Team: السايدبار Dashboard + Notifications بس، و/orders و/clinics بيرجعوا 403 زي الأول.",
+ repro:["غيّر role_id لحساب من /users/{id}/edit.","تأكد من الجدول إن الدور اتغيّر.","اخرج من الحساب وسجّل دخول تاني.","راجع السايدبار والمسارات — الصلاحيات لسه القديمة."],
+ impact:"في الاتجاهين: مش بيدّي صلاحيات جديدة، والأخطر إن **سحب الصلاحيات مش بيسري** — حساب مخترق دوره Super Admin مش بيتعطّل بتغيير دوره. الحل الوحيد حاليًا حذف/تعطيل الحساب (ولو ده كمان بيأثر على الجلسة الحالية فهو غير مضمون).",
+ fix:"الصلاحيات تتقرأ من مصدر واحد لكل طلب (أو تتحدث فورًا مع إبطال الجلسات عند تغيير الدور).",
+ shot:""},
+{id:"HT-28",t:"/roles و/doctors مفتوحين لكل الأدوار — ومصفوفة الصلاحيات الفعلية",sev:"medium",type:"bug",
+ what:"فحصت المسارات بالـAPI لكل دور. النتيجة: /users و/users/create و/users/{id}/edit و/roles و/doctors بيرجعوا 200 لأي دور مسجّل (طبيب، مدير عيادة، Operation Team). /orders متقفل صح على غير الأدوار المخوّلة (403 لمدير العيادة وOperation Team) و/orders/{id}/status و/edit مقفولين على الطبيب. /clinics و/account-statements و/activity-log و/settings مقفولين للكل ما عدا الإدارة.",
+ repro:["سجّل دخول بأي دور.","نفّذ GET على: /users, /users/create, /users/63/edit, /roles, /doctors, /orders, /clinics, /account-statements, /activity-log, /settings.","قارن الأكواد: 200 مقابل 403."],
+ impact:"صفحة الأدوار والصلاحيات مكشوفة لأي مستخدم (تسريب نموذج الصلاحيات)، وصفحة الأطباء مكشوفة لأدوار مش محتاجاها. الحماية بالظاهر مش بالسيرفر في مجموعة Users/Roles.",
+ fix:"تطبيق middleware صلاحيات على كل مسارات الإدارة (Users/Roles/Doctors) مش على بعضها بس.",
+ shot:""}
+];
+const SEV={critical:"Critical",high:"عالي",medium:"متوسط",low:"منخفض",ok:"شغال"};
+const TYP={bug:"باج",guide:"الدليل غلط",decision:"محتاج قرار",mobile:"محتاج موبايل",ok:"شغال"};
+const NOTES_KEY="hitech-qa-notes-v1";
+let state={sev:"all",type:"all",q:""};
+let notes={};
+try{notes=JSON.parse(localStorage.getItem(NOTES_KEY)||"{}")}catch(e){notes={}}
+const $=s=>document.querySelector(s);
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function saveNotes(){try{localStorage.setItem(NOTES_KEY,JSON.stringify(notes))}catch(e){}}
+function counts(){
+  const c={sev:{},type:{}};
+  for(const k in SEV)c.sev[k]=0;
+  for(const k in TYP)c.type[k]=0;
+  for(const it of ITEMS){c.sev[it.sev]=(c.sev[it.sev]||0)+1;c.type[it.type]=(c.type[it.type]||0)+1}
+  return c;
+}
+function renderFilters(){
+  const c=counts();
+  $("#sevRow").innerHTML=[["all","الكل",ITEMS.length],["critical",SEV.critical,c.sev.critical],["high",SEV.high,c.sev.high],["medium",SEV.medium,c.sev.medium],["low",SEV.low,c.sev.low],["ok",SEV.ok,c.sev.ok]]
+    .map(([k,l,n])=>`<button class="chip ${k} ${state.sev===k?"on":""}" data-sev="${k}">${l}<span class="n">${n}</span></button>`).join("");
+  $("#typeRow").innerHTML=[["all","كل الأنواع",ITEMS.length],["bug",TYP.bug,c.type.bug],["guide",TYP.guide,c.type.guide],["decision",TYP.decision,c.type.decision],["mobile",TYP.mobile,c.type.mobile],["ok",TYP.ok,c.type.ok]]
+    .map(([k,l,n])=>`<button class="chip ${state.type===k?"on":""}" data-type="${k}">${l}<span class="n">${n}</span></button>`).join("");
+  $("#totalBadge").textContent=ITEMS.length+" بند";
+}
+function card(it){
+  const sevClass=it.sev==="critical"?"crit":it.sev==="high"?"high":it.sev==="medium"?"med":it.sev==="low"?"low":"ok";
+  const typeTag=it.type!=="bug"?`<span class="tag ${it.type}">${TYP[it.type]}</span>`:"";
+  return `<article class="card ${sevClass}" id="${it.id}">
+    <div class="chead"><h3>${esc(it.t)}</h3>
+      <div class="row"><span class="tag ${it.sev}">${SEV[it.sev]}</span>${typeTag}<span class="badge">${it.id}</span></div>
+    </div>
+    <div class="kv"><b>إيه اللي حصل</b><p>${esc(it.what)}</p></div>
+    ${it.repro&&it.repro.length?`<div class="kv"><b>إزاي يتكرر</b><ol class="steps">${it.repro.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`:""}
+    ${it.impact?`<div class="kv"><b>الأثر</b><p>${esc(it.impact)}</p></div>`:""}
+    ${it.fix&&it.fix!=="—"?`<div class="kv"><b>الإصلاح المقترح</b><p>${esc(it.fix)}</p></div>`:""}
+    ${it.shot?`<div class="shot"><img src="${it.shot}" alt="سكرين شوت ${it.id}" loading="lazy"></div>`:""}
+    <details class="note" ${notes[it.id]?"open":""}><summary>ملاحظة على البند</summary>
+      <textarea data-note="${it.id}" placeholder="اكتب ملاحظتك هنا…">${esc(notes[it.id]||"")}</textarea>
+      <span class="saved" data-saved="${it.id}"></span>
+    </details>
+  </article>`;
+}
+function render(){
+  const q=state.q.trim().toLowerCase();
+  const list=ITEMS.filter(it=>{
+    if(state.sev!=="all"&&it.sev!==state.sev)return false;
+    if(state.type!=="all"&&it.type!==state.type)return false;
+    if(q){const hay=(it.t+" "+it.what+" "+it.id).toLowerCase();if(hay.indexOf(q)<0)return false}
+    return true;
+  });
+  if(!list.length){$("#list").innerHTML='<div class="empty">مفيش بنود مطابقة للفلتر ده.</div>';return}
+  const order=["critical","high","medium","low","ok"];
+  let html="";
+  if(state.sev==="all"){
+    for(const s of order){
+      const g=list.filter(it=>it.sev===s);
+      if(!g.length)continue;
+      html+=`<section class="group"><h2><span class="dot" style="background:var(--${s==="medium"?"med":s==="critical"?"crit":s==="high"?"high":s==="low"?"low":"ok"})"></span>${SEV[s]} <span class="badge">${g.length}</span></h2>${g.map(card).join("")}</section>`;
+    }
+  }else html=list.map(card).join("");
+  $("#list").innerHTML=html;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-sev],[data-type]");
+  if(b){if(b.dataset.sev){state.sev=b.dataset.sev}else{state.type=b.dataset.type}renderFilters();render();window.scrollTo({top:0,behavior:"smooth"});return}
+  const img=e.target.closest(".shot img");
+  if(img){$("#lightbox img").src=img.src;$("#lightbox").classList.add("on");return}
+  if(e.target.id==="lightbox")e.target.classList.remove("on");
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="q"){state.q=e.target.value;render();return}
+  if(e.target.dataset.note){const id=e.target.dataset.note;notes[id]=e.target.value;saveNotes();const s=document.querySelector(`[data-saved="${id}"]`);if(s){s.textContent="اتحفظ";setTimeout(()=>s.textContent="",1500)}}
+});
+$("#exportBtn").onclick=()=>{
+  const data={project:"Hi-Tech staging QA",exported:new Date().toISOString(),notes:notes};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hitech-qa-notes.json";a.click();
+};
+$("#importBtn").onclick=()=>$("#importFile").click();
+$("#importFile").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(d&&d.notes){notes=Object.assign(notes,d.notes);saveNotes();render();alert("تم استيراد الملاحظات")}else alert("الملف مفيهوش ملاحظات")}catch(err){alert("ملف غير صالح")}};
+  r.readAsText(f);
+};
+renderFilters();render();
+</script>
+</body>
+</html>
