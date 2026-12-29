@@ -361,6 +361,18 @@ const ITEMS=[
  impact:"رابط عرض الدور مكسور، وكشف بنية الكود زي HT-04/HT-36.",
  fix:"تنفيذ method العرض أو إزالة الرابط، وAPP_DEBUG=false.",
  shot:""},
+{id:"HT-41",t:"مدير عيادة متعمول من Users ومربوط بالعيادة مش بيظهر في قائمة كشوف الحساب",sev:"high",type:"bug",
+ what:"مستخدم بدور Clinic Manager (id 65) اتعمل من /users/create واتربط بالعيادة 2988 عبر /clinic-managers/link بنجاح، لكن في /account-statements قائمة «Clinic manager» فيها بس 3,25,41,47,57,59,64 — والمستخدم 65 مش موجود. ونتيجة لذلك رفع كشف للعيادة 2988 بيرفض: «The clinic was not found or has no eligible manager.»",
+ repro:["اعمل مستخدم بدور Clinic Manager من /users/create.","اربطه بعيادة عبر /clinic-managers/link (يرجع success).","افتح /account-statements وراجع قائمة Clinic manager — المستخدم مش موجود.","ارفع PDF باسم {clinic_id}.pdf → رسالة «no eligible manager»."],
+ impact:"مفيش طريقة ترفع كشف حساب لعيادة مديرها اتعمل من شاشة Users، وبالتالي شاشة «كشف الحساب» في التطبيق بتفضل فاضية.",
+ fix:"توحيد مصدر قائمة المدراء المؤهلين مع جدول الربط (نفس الاستعلام في الشاشتين)، وإظهار سبب عدم الأهلية.",
+ shot:""},
+{id:"HT-42",t:"رفع كشف الحساب: رسالتان متعارضتان لنفس الملف 2988.pdf",sev:"medium",type:"bug",
+ what:"رفع 2988.pdf (اسم مطابق للمطلوب) بيرفض مرة بـ«The clinic was not found or has no eligible manager»، وبعد إعادة المحاولة بيرفض برسالة تانية «The filename must be the numeric clinic ID followed by .pdf» — نفس الملف ونفس الاسم. الرسالتان متناقضتان ومش بتوضح السبب الحقيقي.",
+ repro:["افتح /account-statements.","اختار From/To وارفع ملف اسمه 2988.pdf.","المرة الأولى: no eligible manager. المرة التانية: filename must be numeric clinic ID."],
+ impact:"مشرف المعمل مش عارف هل المشكلة في العيادة ولا في اسم الملف، وبيضيع وقت في إعادة التسمية.",
+ fix:"رسالة واحدة دقيقة تحدد السبب (عيادة/مدير/اسم ملف)، والتحقق من الاسم مرة واحدة قبل الإرسال.",
+ shot:""},
 
 ];
 const SEV={critical:"Critical",high:"عالي",medium:"متوسط",low:"منخفض",ok:"شغال"};
